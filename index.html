@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6336b5">
+    <meta name="description" content="JenChatBot - Your friendly smart personal assistant.">
+
+    <title>JenChatBot - Smart Personal Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- 1. WEBSITE HEADER -->
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">J</div>
+            <div class="brand-info">
+                <h2>JenChatBot</h2>
+                <span>Your Smart Assistant</span>
+            </div>
+        </div>
+
+        <div class="online-status">
+            <span class="online-dot"></span>
+            Online
+        </div>
+    </header>
+
+
+    <!-- 2. MAIN CONTENT -->
+    <main class="main-container">
+
+        <!-- 2.1 Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-icon">✦</div>
+            <h1>Hello! Welcome to <span>JenChatBot</span></h1>
+            <p>Your friendly digital assistant, always ready to help.</p>
+        </section>
+
+
+        <!-- 2.2 Feature Cards -->
+        <section class="features">
+            <button class="feature-card" type="button"
+                    onclick="quickMessage('Help me with my daily tasks')">
+                <span class="feature-icon assistant">♙</span>
+                <strong>Assistant</strong>
+                <small>Daily assistance</small>
+            </button>
+
+            <button class="feature-card" type="button"
+                    onclick="quickMessage('Dictionary')">
+                <span class="feature-icon dictionary">📖</span>
+                <strong>Dictionary</strong>
+                <small>Word meanings</small>
+            </button>
+
+            <button class="feature-card" type="button"
+                    onclick="quickMessage('Show me your FAQs')">
+                <span class="feature-icon faq">❔</span>
+                <strong>FAQs</strong>
+                <small>Quick answers</small>
+            </button>
+
+            <button class="feature-card" type="button"
+                    onclick="quickMessage('Calculator')">
+                <span class="feature-icon calculator">⊞</span>
+                <strong>Calculator</strong>
+                <small>Math calculations</small>
+            </button>
+        </section>
+
+
+        <!-- 3. CHAT INTERFACE -->
+        <section class="chat-container">
+
+            <!-- 3.1 Chat Heading -->
+            <div class="chat-heading">
+                <div class="bot-profile">
+                    <div class="bot-avatar">J</div>
+                    <div class="bot-info">
+                        <h3>JenChatBot</h3>
+                        <p><span class="online-dot"></span> Ready to chat</p>
+                    </div>
+                </div>
+
+                <button class="clear-button" type="button"
+                        onclick="clearChat()" aria-label="Clear chat history">
+                    ↻ Clear chat
+                </button>
+            </div>
+
+
+            <!-- 3.2 Chat Messages -->
+            <div class="chat-messages" id="chatMessages"
+                 aria-live="polite" aria-label="Chat conversation">
+
+                <div class="message bot-message">
+                    <div class="message-avatar">J</div>
+
+                    <div class="message-content">
+                        <div class="message-name">JenChatBot</div>
+
+                        <div class="message-bubble">Hello there! 👋
+
+Welcome to JenChatBot. I'm your personal assistant.
+
+I can help you with daily tasks, explain word meanings, answer frequently asked questions and perform calculations.
+
+How may I help you today?</div>
+
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- 3.3 Quick Suggestions -->
+            <div class="suggestions">
+                <p>TRY ASKING</p>
+
+                <div class="suggestion-buttons">
+                    <button type="button" onclick="quickMessage('What can you do?')">
+                        What can you do?
+                    </button>
+
+                    <button type="button" onclick="quickMessage('What time is it?')">
+                        Time
+                    </button>
+
+                    <button type="button" onclick="quickMessage('Define beautiful')">
+                        Define a word
+                    </button>
+
+                    <button type="button" onclick="quickMessage('Calculate 25 * 4')">
+                        Calculate
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- 3.4 Message Input -->
+            <div class="input-container">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Message JenChatBot..."
+                    maxlength="500"
+                    autocomplete="off"
+                    aria-label="Type your message"
+                >
+
+                <button class="send-button" type="button"
+                        onclick="sendMessage()" aria-label="Send message">
+                    ➤
+                </button>
+            </div>
+
+            <p class="input-note">
+                JenChatBot uses predefined responses.
+                Please don't share sensitive information.
+            </p>
+
+        </section>
+    </main>
+
+
+    <!-- 4. WEBSITE FOOTER -->
+    <footer class="footer">
+        <h3>JenChatBot</h3>
+        <p>Your everyday companion for simple tasks.</p>
+        <small>© 2026 JenChatBot. All rights reserved.</small>
+    </footer>
+
+
+    <!-- 5. JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+</body>
+</html>
